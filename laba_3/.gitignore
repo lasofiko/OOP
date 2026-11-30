@@ -1,0 +1,13 @@
+@'
+build/
+build-*/
+*.exe
+*.obj
+*.o
+*.a
+*.dll
+.vscode/
+.idea/
+CMakeCache.txt
+CMakeFiles/
+'@ | Set-Content .gitignore
