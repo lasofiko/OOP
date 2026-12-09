@@ -9,7 +9,7 @@ class criterion
         virtual bool matches(const route& r) const = 0;
 };
 
-class len_criterion: public criterion
+class len_criterion final: public criterion
 {
     private:
         double max_len_;
@@ -20,7 +20,8 @@ class len_criterion: public criterion
 
 };
 
-class all_criterion: public criterion
+class all_criterion final: public criterion
 {
-    bool matches(const route& r) const override;
+    public:
+        bool matches(const route& r) const override;
 };

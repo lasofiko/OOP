@@ -4,7 +4,7 @@
 #include <cstddef>
 #include "route.h"
 
-class selection
+class selection final
 {
     std::unique_ptr<std::weak_ptr<const route>[]> data_;
     std::size_t size_;
@@ -12,7 +12,7 @@ class selection
 
     public:
         selection();
-        virtual ~selection() = default;
+        ~selection() = default;
         selection(const selection& other);
         selection(selection&& other) noexcept;
         selection& operator=(const selection& other);

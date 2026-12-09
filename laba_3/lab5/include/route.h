@@ -3,7 +3,7 @@
 #include <string>
 #include <cstddef>
 #include <iostream>
-class route
+class route final
 {
     std:: string name_;
     double len_;
@@ -17,7 +17,7 @@ class route
         route(route&& other) noexcept;
         route& operator=(const route& other) = default;
         route& operator=(route&& other) noexcept = default;
-        virtual ~route();
+        ~route();
 
         const std::string& getName() const;
         double getLength() const;

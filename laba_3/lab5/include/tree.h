@@ -6,7 +6,7 @@
 #include "criterion.h"
 #include "selection.h"
 
-class tree
+class tree final
 {
     struct node;
     std::unique_ptr<node> root_;
@@ -14,7 +14,7 @@ class tree
 
     public:
         tree();
-        virtual ~tree();
+        ~tree();
         tree(const tree& other) = delete;
         tree& operator=(const tree& other) = delete;
         tree(tree&& other) noexcept;

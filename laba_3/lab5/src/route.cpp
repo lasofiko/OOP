@@ -55,11 +55,11 @@ bool route::operator<(const route& other) const
 }
 bool route::operator==(const route& other) const
 {
-    return len_==other.len_;
+    return !(*this < other) && !(other < *this);
 }
 std::ostream& operator<<(std::ostream& os, const route& r)
 {
-    os<<"("<<r.name_<<", "<<r.len_<<", "<<r.time_<<")"<<"\n";
+    os<<"("<<r.name_<<", "<<r.len_<<", "<<r.time_<<")";
 
     return os;
 }
